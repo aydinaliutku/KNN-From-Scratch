@@ -54,12 +54,14 @@ def xray_features(images: np.ndarray, filtering: str) -> np.ndarray:
     return images.reshape(len(images), -1)
 
 
+def digits_partition() -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    digits = load_digits()
+    return train_test_split(digits.data, digits.target, test_size=0.2, random_state=SEED, stratify=digits.target)
+
+
 def evaluate(data_dir: Path | None, output_dir: Path) -> dict:
     if data_dir is None:
-        digits = load_digits()
-        train_x, test_x, train_y, test_y = train_test_split(
-            digits.data, digits.target, test_size=0.2, random_state=SEED, stratify=digits.target,
-        )
+        train_x, test_x, train_y, test_y = digits_partition()
         variants = [("raw 8x8", train_x, test_x)]
         classes = np.arange(10)
     else:
