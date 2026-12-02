@@ -25,6 +25,22 @@ The [notebook](KNN_From_Scratch.ipynb) walks through nearest-neighbor search, se
 
 The verified run selected **k = 1, uniform voting**. Test accuracy and macro F1 both rounded to **0.986**. The CLI saves the validation grid and per-class test metrics in `outputs/metrics.json`.
 
+## Compare with scikit-learn
+
+```bash
+python benchmark.py
+```
+
+Both implementations use brute-force Manhattan distance, the same validation-selected settings, and the same 360 test images. For each fit size, median prediction latency is over seven calls on one CPU thread after an untimed prediction.
+
+| Fit images | NumPy median (ms) | scikit-learn median (ms) | Different predictions |
+| ---: | ---: | ---: | ---: |
+| 100 | 5.1 | 1.6 | 0 |
+| 500 | 21.7 | 8.8 | 0 |
+| 1,437 | 63.4 | 22.9 | 0 |
+
+The [run record](examples/digits-benchmark.json) includes the per-size scores, package versions, and two one-dimensional checks. With training points `[0, 2, 2]` carrying labels `[1, 0, 1]`, a query at `1` with `k=1` selects the first training point. A query at `2` with `k=3` and distance weighting gives votes only to the two exact matches. Their class vote ties, so NumPy returns label `0`. The tested scikit-learn version agrees on both examples.
+
 ## Implementation
 
 `knn.py` converts image features to floating point before subtracting them, so byte-valued pixels cannot wrap around. Neighbors are sorted by distance and stable training order. With inverse-distance voting, exact matches receive the entire vote. Equal class totals use a deterministic class order. Search is brute force, which makes the mechanics visible and limits practicality on large image datasets.

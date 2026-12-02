@@ -1,0 +1,86 @@
+{
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scikit_learn": "1.8.0",
+  "test_examples": 360,
+  "seed": 42,
+  "selection": {
+    "features": "raw 8x8",
+    "k": 1,
+    "weights": "uniform",
+    "macro_f1": 0.9833224670066777
+  },
+  "timed_repeats": 7,
+  "results": [
+    {
+      "fit_examples": 100,
+      "different_predictions": 0,
+      "numpy": {
+        "accuracy": 0.9027777777777778,
+        "macro_f1": 0.9007111201100161,
+        "median_predict_ms": 5.085
+      },
+      "scikit_learn": {
+        "accuracy": 0.9027777777777778,
+        "macro_f1": 0.9007111201100161,
+        "median_predict_ms": 1.6
+      }
+    },
+    {
+      "fit_examples": 500,
+      "different_predictions": 0,
+      "numpy": {
+        "accuracy": 0.9583333333333334,
+        "macro_f1": 0.9568280837471901,
+        "median_predict_ms": 21.678
+      },
+      "scikit_learn": {
+        "accuracy": 0.9583333333333334,
+        "macro_f1": 0.9568280837471901,
+        "median_predict_ms": 8.766
+      }
+    },
+    {
+      "fit_examples": 1437,
+      "different_predictions": 0,
+      "numpy": {
+        "accuracy": 0.9861111111111112,
+        "macro_f1": 0.985890641187982,
+        "median_predict_ms": 63.382
+      },
+      "scikit_learn": {
+        "accuracy": 0.9861111111111112,
+        "macro_f1": 0.985890641187982,
+        "median_predict_ms": 22.872
+      }
+    }
+  ],
+  "edge_case_samples": [
+    0.0,
+    2.0,
+    2.0
+  ],
+  "edge_case_labels": [
+    1,
+    0,
+    1
+  ],
+  "edge_cases": [
+    {
+      "case": "equal distance at k boundary",
+      "k": 1,
+      "weights": "uniform",
+      "query": 1.0,
+      "numpy_prediction": 1,
+      "scikit_learn_prediction": 1
+    },
+    {
+      "case": "duplicate exact matches",
+      "k": 3,
+      "weights": "distance",
+      "query": 2.0,
+      "numpy_prediction": 0,
+      "scikit_learn_prediction": 0
+    }
+  ]
+}
